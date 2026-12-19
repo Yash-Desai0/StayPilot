@@ -19,6 +19,14 @@ class FoundationTest {
     @Autowired JdbcClient db;
 
     @Test
+    void anonymousUsersCannotReadHotelAssignments() {
+        int status = RestClient.create().get()
+                .uri("http://127.0.0.1:" + port + "/api/v1/me")
+                .exchange((request, response) -> response.getStatusCode().value());
+        assertThat(status).isEqualTo(401);
+    }
+
+    @Test
     void endpointChecksTheMigratedDatabase() {
         var response = RestClient.create().get()
                 .uri("http://127.0.0.1:" + port + "/api/v1/ready")
