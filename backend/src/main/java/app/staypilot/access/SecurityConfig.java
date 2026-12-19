@@ -33,6 +33,7 @@ class SecurityConfig {
         String session = "/api/v1/session";
         return http
                 .authorizeHttpRequests(auth -> auth
+                        .dispatcherTypeMatchers(jakarta.servlet.DispatcherType.ERROR).permitAll()
                         .requestMatchers(HttpMethod.GET, "/", "/index.html", "/*.js", "/*.css",
                                 "/favicon.ico", "/api/v1/ready", "/api/v1/csrf").permitAll()
                         .requestMatchers("/api/v1/**").authenticated()

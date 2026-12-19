@@ -33,9 +33,15 @@ public class HotelAccess {
 
     // Session selection is a display preference. Recheck membership on each request.
     public Assignment require(Principal principal, UUID hotelId, Role... allowed) {
-        return assignments(principal).stream()
-                .filter(h -> h.id().equals(hotelId))
+        return db.sql("""
+                SELECT h.name, m.role FROM membership m
+                JOIN app_user u ON u.id = m.user_id
+                JOIN hotel h ON h.id = m.hotel_id
+                WHERE u.login = ? AND u.active AND m.hotel_id = ?
+                """).params(principal.getName(), hotelId)
+                .query((rs, row) -> new Assignment(hotelId, rs.getString("name"),
+                        Role.valueOf(rs.getString("role")))).optional()
                 .filter(h -> allowed.length == 0 || Arrays.asList(allowed).contains(h.role()))
-                .findFirst().orElseThrow(() -> new ResponseStatusException(HttpStatus.FORBIDDEN));
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.FORBIDDEN));
     }
 }

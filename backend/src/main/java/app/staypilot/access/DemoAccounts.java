@@ -40,6 +40,12 @@ class DemoAccounts implements ApplicationRunner {
                 .params(id, name).update();
         db.sql("INSERT INTO room(hotel_id,number,label) VALUES (?,'204',?) ON CONFLICT (hotel_id,number) DO NOTHING")
                 .params(id, label).update();
+        db.sql("""
+                INSERT INTO room(hotel_id,number,label,capacity,rate_paise) VALUES
+                (?, '205', 'Garden suite', 4, 540000),
+                (?, '206', 'Studio single', 1, 210000)
+                ON CONFLICT (hotel_id,number) DO NOTHING
+                """).params(id, id).update();
         return id;
     }
 
