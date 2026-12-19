@@ -3,7 +3,7 @@
 
 When a guest pays after a shift closes, the next receptionist should see the original balance, the new payment and the remaining action. The cash drawer still needs its own reconciliation.
 
-**Stage 3 · SP-02 foundation.** The current application serves a connection check. The shift screens below are design proposals. Authentication and hotel workflows are scheduled for later stories.
+**Stage 3 · SP-03 staff access.** The demo supports login, hotel switching and role-specific workspaces. Shift comparison and cleaning actions are future stories.
 
 ## Run on Windows
 
@@ -17,7 +17,15 @@ From the StayPilot directory in PowerShell run:
 
 If a previous attempt left the terminal in frontend or backend, return to the StayPilot root first. Run `.\scripts\test-launcher.ps1` for a quick Node and npm check without starting Docker. The launcher calls the local npm CLI directly when available.
 
-Open [StayPilot](http://127.0.0.1:8080) after startup. Expect **System connected**. Press Ctrl+C to stop Java. From the project root run `docker compose stop db` to pause PostgreSQL. Keep the generated .env alongside the local database volume. Do not commit or share it.
+Open [StayPilot](http://127.0.0.1:8080) after startup. Use lowercase usernames and the matching generated value after the equals sign in private-evidence/demo.env. This ignored file contains local demo passwords. Do not share it or include it in evidence exports. Sign out between roles.
+
+| Login | Demo view |
+|---|---|
+| owner | Ahmedabad Central and Surat Riverside. Compare room 204 in each hotel. |
+| ketan or mohan | Ahmedabad reception only |
+| nisha | Ahmedabad housekeeping only. Task assignment is planned for SP-07. |
+
+The launcher uses the demo profile and a dedicated staypilot_demo schema. Use only with the project's local database. Demo hashes are renewed from the file on each demo startup. Stop Java with Ctrl+C before rebuilding on Windows. From the project root run `docker compose stop db` to pause PostgreSQL. Keep the generated .env alongside the local volume. Never commit it.
 
 ## Repeat the checks
 
@@ -38,7 +46,9 @@ node scripts/smoke.mjs
 
 Use a dedicated local database. The default is PostgreSQL 16 on loopback port 55432. Flyway applies migrations on startup. The smoke script launches the packaged server on a temporary port, checks the page, script and API, then stops it. Build Angular before Maven so the JAR includes the UI.
 
-[Build evidence](docs/03-build/SP-02.md) · [Codex evidence pack](docs/evidence/README.md)
+For browser checks use Chrome on Windows or install Playwright Chromium on Linux. After the build with the database variable still set, run `npx playwright test` from frontend. The test server uses port 18083 and the staypilot_e2e schema. Use only a local or disposable database.
+
+[Foundation](docs/03-build/SP-02.md) · [Access and learning guide](docs/03-build/SP-03.md) · [Codex evidence pack](docs/evidence/README.md)
 
 [01 Understand](docs/01-understand/README.md) · [02 Plan](docs/02-plan/README.md) · [Contributor instructions](AGENTS.md)
 
