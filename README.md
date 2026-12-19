@@ -15,6 +15,8 @@ From the StayPilot directory in PowerShell run:
 .\scripts\run.ps1
 ```
 
+If a previous attempt left the terminal in frontend or backend, return to the StayPilot root first. Run `.\scripts\test-launcher.ps1` for a quick Node and npm check without starting Docker. The launcher calls the local npm CLI directly when available.
+
 Open [StayPilot](http://127.0.0.1:8080) after startup. Expect **System connected**. Press Ctrl+C to stop Java. From the project root run `docker compose stop db` to pause PostgreSQL. Keep the generated .env alongside the local database volume. Do not commit or share it.
 
 ## Repeat the checks
