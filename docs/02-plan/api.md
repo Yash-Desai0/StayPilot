@@ -2,7 +2,7 @@
 
 Base /api/v1. JSON except form-encoded login. Use UUID identifiers, ISO dates, offset timestamps and integer paise. Session cookies and CSRF tokens apply to browser writes. Obtain the token with GET /csrf before writes and send X-CSRF-TOKEN. GET /me returns the user's name, assigned hotels with roles, and selected hotel ID or null. POST /session accepts form fields login and password and returns 200 or 401. DELETE /session returns 204.
 
-SP-03 adds POST /hotels/{id}/select for a session preference and GET /hotels/{id}/directory for room IDs, numbers and labels. The latter requires owner or receptionist permission at that hotel. The routes below remain planned.
+SP-03 adds POST /hotels/{id}/select for a session preference and GET /hotels/{id}/directory for room IDs, numbers and labels. The latter requires owner or receptionist permission at that hotel. Reservation and payment routes are implemented. Checkout, tasks and handover remain planned.
 
 All paths below follow /hotels/{hotelId}. Owner and receptionist have desk access. Housekeeping has task access only. Validate every ID within the selected hotel.
 
@@ -13,7 +13,8 @@ All paths below follow /hotels/{hotelId}. Owner and receptionist have desk acces
 | POST /stays | roomId, guestName, guests, arrival, departure, arrivalTime | 201 stayId, state, ratePaise, totalPaise |
 | POST /stays/{id}/cancel | version, reason | 200 cancelled |
 | POST /stays/{id}/check-in | version | 200 checked in |
-| POST /stays/{id}/payments | Idempotency-Key header, amountPaise, method, reference if UPI | 201 receipt, eventId and duePaise. Identical replay returns 200 with original receipt |
+| GET /stays/{id}/payments | Owner or receptionist at this hotel | 200 totalPaise, duePaise and receipts ordered by descending eventId |
+| POST /stays/{id}/payments | Idempotency-Key header, positive integer amountPaise, CASH or UPI method, reference required for UPI | 201 receipt including eventId, shiftId and duePaise at payment. Identical replay returns 200 with original receipt |
 | POST /stays/{id}/check-out | version | 200 checked out, taskId |
 | GET /tasks | open only | 200 taskId, roomNumber, state, dueAt, version. Owner and housekeeping |
 | POST /tasks/{id}/ready | version | 200 state, eventId. Owner and housekeeping |
