@@ -1,0 +1,8 @@
+[submodule "backend"]
+	path = backend
+	url = ../staypilot-api.git
+	branch = develop
+[submodule "frontend"]
+	path = frontend
+	url = ../staypilot-web.git
+	branch = develop
