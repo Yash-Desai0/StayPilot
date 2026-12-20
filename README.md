@@ -3,7 +3,11 @@
 
 When a guest pays after a shift closes, the next receptionist should see the original balance, the new payment and the remaining action. The cash drawer still needs its own reconciliation.
 
-**Stage 3 · SP-03 staff access.** The demo supports login, hotel switching and role-specific workspaces. Shift comparison and cleaning actions are future stories.
+**Stage 3 · SP-04 in review.** The demo supports staff access, room availability, booking, cancellation and check-in. Shift comparison and cleaning actions are future stories.
+
+## Project layout
+
+Open [frontend](frontend/) and [backend](backend/) independently in IntelliJ. Each is a separate Git repository. This workspace owns the plan, evidence, database orchestration and integrated build. Its Git submodules pin a compatible pair of commits. See [the branch workflow](docs/02-plan/branches.md) before changing branches.
 
 ## Run on Windows
 

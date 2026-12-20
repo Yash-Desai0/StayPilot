@@ -1,5 +1,11 @@
 # StayPilot · Codex evidence pack
 
+### SP-04 · Build and repository separation
+
+The reservation desk covers hotel-scoped availability, room rates, booking conflicts, cancellation and check-in. The first concurrency scenario failed before the API existed. A later test reproduced fractional guest counts being accepted. Strict integer deserialization corrected that case. Before separation, local verification passed 10 Java tests, 4 Angular tests and 8 Playwright journeys. The additional visible Chrome replay repeated one of those journeys.
+
+The requested [repository workflow](../02-plan/branches.md) separates Angular and Spring Boot. Git tree comparisons matched all original file modes and object IDs at SP-02, SP-03 and SP-04. A fresh local checkout restored backend a3b5971 and frontend 17b4d62 using local URL overrides. Original workspace history remains reachable through archive/pre-split-SP-04. Component commit messages identify the source commits. No hosted run is claimed.
+
 Working index for the one-file submission. This is an evolving record. Keep original conversations and unredacted captures separately. Remove local paths, account details, credentials and personal data before export. Check final size against the 10 MB limit.
 
 | Stage | Evidence | State |
