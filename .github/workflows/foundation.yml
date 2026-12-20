@@ -34,5 +34,10 @@ jobs:
         working-directory: backend
         run: ./mvnw -B -ntp clean verify
       - run: node scripts/smoke.mjs
+      - name: Check hotel access in Chromium
+        working-directory: frontend
+        run: |
+          npx playwright install --with-deps chromium
+          npx playwright test
       - if: always() && env.STAYPILOT_DB_PASSWORD != ''
         run: docker compose down

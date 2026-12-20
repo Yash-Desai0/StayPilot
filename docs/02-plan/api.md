@@ -1,6 +1,8 @@
 # REST contract draft
 
-Base /api/v1. JSON. Use UUID identifiers, ISO dates, offset timestamps and integer paise. Session cookies and CSRF tokens apply to browser writes. Obtain the token with GET /csrf before login and renew after authentication. GET /me returns roles and assigned hotels. POST /session accepts login and password and returns 200. DELETE /session returns 204.
+Base /api/v1. JSON except form-encoded login. Use UUID identifiers, ISO dates, offset timestamps and integer paise. Session cookies and CSRF tokens apply to browser writes. Obtain the token with GET /csrf before writes and send X-CSRF-TOKEN. GET /me returns the user's name, assigned hotels with roles, and selected hotel ID or null. POST /session accepts form fields login and password and returns 200 or 401. DELETE /session returns 204.
+
+SP-03 adds POST /hotels/{id}/select for a session preference and GET /hotels/{id}/directory for room IDs, numbers and labels. The latter requires owner or receptionist permission at that hotel. The routes below remain planned.
 
 All paths below follow /hotels/{hotelId}. Owner and receptionist have desk access. Housekeeping has task access only. Validate every ID within the selected hotel.
 

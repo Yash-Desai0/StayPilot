@@ -6,14 +6,20 @@ Working index for the one-file submission. This is an evolving record. Keep orig
 |---|---|---|
 | Understand | [Research and decisions](../01-understand/evidence.md) | Desk research. Staff validation pending |
 | Plan | [Architecture and scope](../02-plan/evidence.md) | Planning baseline c3728ba. Timed walkthrough pending |
-| Build | [SP-02](../03-build/SP-02.md) | Foundation |
-| Test | [Acceptance plan](../02-plan/tests.md) | Foundation checks only. H01–H08 pending |
+| Build | [SP-02](../03-build/SP-02.md) and [SP-03](../03-build/SP-03.md) | Foundation and staff access |
+| Test | [Acceptance plan](../02-plan/tests.md) | H02 verified locally for current endpoints. H01 and H03–H08 pending |
 | Review | Record findings, changes and retests by issue | Pending |
 | Document | [Developer instructions](../../README.md) | In progress |
 | Ship | Record clean installation and release URL | Pending |
 | Automate | [Foundation workflow](../../.github/workflows/foundation.yml) | Local rehearsal. Hosted run pending |
 
 ## Session register
+
+### 19 December 2026 · SP-03
+
+> ok during you changes i wanted to learn how can you do things that is usefull at career as well so ok now it is working go ahead with SP-03 authentication and hotel permissions step by step and maintain the codex evidence pack as well
+
+Codex used Git, Java and Angular editing, a failing integration test, Flyway, local shell diagnostics, Playwright and screenshot review. [Implementation log and learning guide](../03-build/SP-03.md) records decisions, commit references, failures and reruns. The register is a summary. Full transcript, model, reasoning setting and token count were not captured here.
 
 19 December 2026 · SP-02 · Build
 

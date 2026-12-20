@@ -43,8 +43,12 @@ if ($LASTEXITCODE) { throw 'Frontend build failed' }
 Set-Location ../backend
 .\mvnw.cmd -B -ntp clean verify
 if ($LASTEXITCODE) { throw 'Backend verification failed' }
-java -jar target/staypilot-0.1.0-SNAPSHOT.jar
+. ../scripts/demo.ps1
+java -jar target/staypilot-0.1.0-SNAPSHOT.jar --spring.profiles.active=demo
 } finally {
+    foreach ($key in 'DEMO_OWNER','DEMO_KETAN','DEMO_MOHAN','DEMO_NISHA','STAYPILOT_DB_PASSWORD','STAYPILOT_DB_URL') {
+        [Environment]::SetEnvironmentVariable($key, $null, 'Process')
+    }
     $env:Path = $originalPath
     Pop-Location
 }
