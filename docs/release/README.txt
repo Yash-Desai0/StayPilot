@@ -1,11 +1,12 @@
-StayPilot | Windows release candidate 1
+StayPilot | Windows release candidate 2
 Smart shift handover for two hotels
 
 Requirements
 Windows, PowerShell 7, Java 21 on PATH and Docker Desktop with Linux
 containers and Docker Compose v2. Start Docker Desktop first. The first
 database start needs internet access unless postgres:16-alpine is cached.
-Reserve loopback ports 18090 and 55440. Node and Maven are not required.
+Keep port 18090 available. Docker selects the database port on loopback.
+Node and Maven are not required.
 
 Launch
 1. Extract the entire ZIP into a new writable folder.
@@ -32,7 +33,7 @@ and in place. Do not share the extracted folder after running the app.
 For a self-check with Java stopped, run .\Start-StayPilot.ps1 -Check.
 It checks startup, the page and owner sign-in, then closes Java. Use -Stop
 afterwards. If startup fails, check java -version, docker compose version
-and the two ports. Use synthetic data only. No payment is transferred.
+and port 18090. Use synthetic data only. No payment is transferred.
 
 Components
 Frontend be75b7f and backend 53ac565. Angular license notices accompany the

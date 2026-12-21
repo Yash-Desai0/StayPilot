@@ -72,7 +72,7 @@ java -jar target/staypilot-0.1.0-SNAPSHOT.jar --spring.profiles.active=demo
 if ($LASTEXITCODE) { throw 'Demo server exited with an error' }
 } finally {
     foreach ($key in $saved.Keys) {
-        [Environment]::SetEnvironmentVariable($key, $saved[$key], 'Process')
+        Set-Item -Path "Env:$key" -Value $saved[$key]
     }
     $env:Path = $originalPath
     Pop-Location

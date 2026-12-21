@@ -18,15 +18,20 @@ try {
     }
     $project = "staypilot-rc-$($settings.PROJECT_ID)"
     $env:STAYPILOT_DB_PASSWORD = $settings.STAYPILOT_DB_PASSWORD
-    $env:STAYPILOT_DB_PORT = '55440'
-    $env:STAYPILOT_DB_URL = 'jdbc:postgresql://127.0.0.1:55440/staypilot'
+    # Windows can reserve previously available ports after Docker restarts.
+    $env:STAYPILOT_DB_PORT = '0'
     if ($Stop) {
         docker compose -f compose.yaml -p $project stop db
         if ($LASTEXITCODE) { throw 'Could not stop the release database.' }
         return
     }
     docker compose -f compose.yaml -p $project up -d --wait db
-    if ($LASTEXITCODE) { throw 'Check Docker Desktop and port 55440.' }
+    if ($LASTEXITCODE) { throw 'Check Docker Desktop and PostgreSQL startup.' }
+    $binding = docker compose -f compose.yaml -p $project port db 5432
+    if ($LASTEXITCODE -or $binding -notmatch '^127\.0\.0\.1:([0-9]+)$') {
+        throw 'Could not determine the local PostgreSQL port.'
+    }
+    $env:STAYPILOT_DB_URL = "jdbc:postgresql://127.0.0.1:$($Matches[1])/staypilot"
     . ./scripts/demo.ps1
     $arguments = @('-jar','StayPilot.jar','--spring.profiles.active=demo','--server.port=18090','--server.address=127.0.0.1')
     $origin = 'http://127.0.0.1:18090'
@@ -61,6 +66,8 @@ try {
         if (!$app.HasExited) { $app.Kill(); $app.WaitForExit() }
     }
 } finally {
-    foreach ($key in $keys) { [Environment]::SetEnvironmentVariable($key, $saved[$key], 'Process') }
+    foreach ($key in $keys) {
+        Set-Item -Path "Env:$key" -Value $saved[$key]
+    }
     Pop-Location
 }

@@ -15,7 +15,7 @@ foreach ($file in $files.Values) {
     if (!(Test-Path -LiteralPath $file -PathType Leaf)) { throw "Missing build input $file" }
 }
 $dest = New-Item -ItemType Directory -Force -Path (Join-Path $PSScriptRoot '../private-evidence/release')
-$path = Join-Path $dest.FullName 'StayPilot-Windows-RC1.zip'
+$path = Join-Path $dest.FullName 'StayPilot-Windows-RC2.zip'
 $zip = [IO.Compression.ZipFile]::Open($path, [IO.Compression.ZipArchiveMode]::Create)
 try {
     foreach ($file in $files.GetEnumerator()) {
