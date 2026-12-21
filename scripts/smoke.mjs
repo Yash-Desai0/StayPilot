@@ -3,6 +3,7 @@ import { once } from 'node:events';
 import { readdirSync } from 'node:fs';
 import { setTimeout as delay } from 'node:timers/promises';
 import assert from 'node:assert/strict';
+import { waitForReady } from './readiness.mjs';
 
 const jars = readdirSync('backend/target').filter(file => file.endsWith('.jar'));
 assert.equal(jars.length, 1, 'Run a clean Maven build first');
@@ -22,6 +23,13 @@ try {
     await delay(200);
   }
   const origin = 'http://127.0.0.1:' + port;
+  const ready = await waitForReady(() => {
+    if (child.exitCode !== null) throw new Error('Server exited during startup');
+    return fetch(origin + '/api/v1/ready', {
+      signal: AbortSignal.timeout(Math.max(1, Math.min(10000, deadline - Date.now()))),
+    });
+  }, deadline);
+  assert.deepEqual(ready, { ready: true });
   async function get(path) {
     const res = await fetch(origin + path, { signal: AbortSignal.timeout(10000) });
     assert.equal(res.status, 200, path);
@@ -32,7 +40,6 @@ try {
   const bundle = html.match(/src="(main-[\w-]+\.js)"/)?.[1];
   assert.ok(bundle, 'Angular production bundle missing');
   assert.match((await get('/' + bundle)).headers.get('content-type'), /javascript/);
-  assert.deepEqual(await (await get('/api/v1/ready')).json(), { ready: true });
   console.log('PASS: packaged Angular page, script and PostgreSQL readiness endpoint');
 } finally {
   if (child.exitCode === null) {

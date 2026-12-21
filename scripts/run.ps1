@@ -47,7 +47,8 @@ if ($VerifyOnly -or !(Test-Path 'node_modules/@angular/cli')) {
     if ($LASTEXITCODE) { throw 'Frontend install failed' }
 }
 if ($VerifyOnly) {
-    Invoke-StayPilotNpm test -- --watch=false
+    # PowerShell consumes a bare -- at a function boundary.
+    node node_modules/@angular/cli/bin/ng.js test --watch=false
     if ($LASTEXITCODE) { throw 'Angular tests failed' }
 }
 Invoke-StayPilotNpm run build
@@ -58,6 +59,8 @@ if ($LASTEXITCODE) { throw 'Backend verification failed' }
 . ../scripts/demo.ps1
 if ($VerifyOnly) {
     Set-Location ..
+    node --test scripts/readiness.test.mjs
+    if ($LASTEXITCODE) { throw 'Readiness tests failed' }
     node scripts/smoke.mjs --demo
     if ($LASTEXITCODE) { throw 'Packaged demo failed' }
     Set-Location frontend
