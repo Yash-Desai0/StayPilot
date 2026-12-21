@@ -16,8 +16,8 @@ Working index for the one-file submission. This is an evolving record. Keep orig
 | Test | [Acceptance plan](../02-plan/tests.md) and [SP-08](SP-08.md) | Local coverage of H01–H08 |
 | Review | [Defects and retests](SP-08.md) | Pagination and notification fixes |
 | Document | [Developer instructions](../../README.md) | Checkout, setup, roles and demo |
-| Ship | [Source rehearsal](SP-09.md) and [Windows RC2](SP-10.md) | Packaged and checked locally. Publication pending |
-| Automate | [Integration workflow](../../.github/workflows/foundation.yml) | Hosted run pending |
+| Ship | [Source rehearsal](SP-09.md) and [Windows RC2](SP-10.md) | [Release and installation notes](https://github.com/Yash-Desai0/StayPilot/releases/tag/v0.1.0-rc.2) |
+| Automate | [Integration workflow](../../.github/workflows/foundation.yml) | [Hosted runs](https://github.com/Yash-Desai0/StayPilot/actions/workflows/foundation.yml) |
 
 ## Session register
 

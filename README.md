@@ -7,13 +7,21 @@ When a guest pays after a shift closes, the next receptionist should see the ori
 
 ## Run the packaged demo
 
+Use the [RC2 release page](https://github.com/Yash-Desai0/StayPilot/releases/tag/v0.1.0-rc.2) to download the named Windows ZIP. GitHub's automatic source archives omit the packaged JAR and the two component checkouts.
+
 With Java 21, PowerShell 7 and Docker Desktop running Linux containers, extract the complete `StayPilot-Windows-RC2.zip`. Open PowerShell in the extracted folder, run `.\Start-StayPilot.ps1` and open [the packaged application](http://127.0.0.1:18090). See [the release instructions](docs/release/README.txt) for account setup, the handover walkthrough and shutdown. The source checkout below uses different ports.
 
 To build a new candidate from verified source, run the full verification below and then `.\scripts\package.ps1` in that same checkout. The package script expects the compiled Angular license file and the integrated Maven JAR. It writes a new archive under the ignored `private-evidence/release` directory and refuses to overwrite an existing archive. Keep locally generated passwords and data out of releases.
 
 ## Get the complete source
 
-Clone the coordination repository with `git clone --recurse-submodules <workspace-url>`. Replace the placeholder with the actual repository URL. For an existing clone, run `git submodule update --init --recursive`. A workspace ZIP alone omits both applications. Private checkouts need access to all three repositories.
+Clone the coordination repository and both components together.
+
+```sh
+git clone --recurse-submodules https://github.com/Yash-Desai0/StayPilot.git
+```
+
+For an existing clone, run `git submodule update --init --recursive`. The workspace pins the [Angular frontend](https://github.com/Yash-Desai0/staypilot-web) and [Spring Boot backend](https://github.com/Yash-Desai0/staypilot-api) to the tested revisions.
 
 ## Project layout
 
@@ -65,7 +73,7 @@ Use the owner account to reserve a ready room for today and check in. Record a p
 
 ## Continuous integration
 
-The [integration workflow](.github/workflows/foundation.yml) runs on pushes, pull requests and manual dispatch. Publish component commits before pushing a workspace pin. Private sibling repositories require a read-only secret named `STAYPILOT_READ_TOKEN` with contents access to all three repositories. Fork pull requests cannot use this secret. Hosted checks require the workspace remote and accessible component pins.
+The [integration workflow](.github/workflows/foundation.yml) runs on pushes, pull requests and manual dispatch. View [GitHub Actions runs](https://github.com/Yash-Desai0/StayPilot/actions/workflows/foundation.yml) for the result of each revision. Publish component commits before pushing a workspace pin. Private sibling repositories require a read-only secret named `STAYPILOT_READ_TOKEN` with contents access to all three repositories. Fork pull requests cannot use this secret.
 
 [Foundation](docs/03-build/SP-02.md) · [Access and learning guide](docs/03-build/SP-03.md) · [Codex evidence pack](docs/evidence/README.md)
 
