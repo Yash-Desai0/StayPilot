@@ -18,13 +18,18 @@ try {
         Set-Variable -Name LASTEXITCODE -Scope 1 -Value 0
     }
     & (Join-Path $work.FullName 'Start-StayPilot.ps1')
+    # Unix treats .env as hidden. Exercise the same cleanup on Windows.
+    if ($IsWindows) {
+        $fixture = Get-Item -LiteralPath (Join-Path $work.FullName '.env') -Force
+        $fixture.Attributes = $fixture.Attributes -bor [IO.FileAttributes]::Hidden
+    }
     if ($calls.Count -ne 1 -or $calls[0] -ne 'jdbc:postgresql://127.0.0.1:41432/staypilot') { throw 'Java did not receive the Docker mapping.' }
     if ($env:STAYPILOT_DB_URL -ne $previous) { throw 'Launcher failed to restore the caller environment.' }
-    Write-Output 'PASS - Docker selects the port and the launcher restores the environment.'
 } finally {
     foreach ($name in '.env','StayPilot.jar','Start-StayPilot.ps1','scripts/demo.ps1','scripts') {
         $item = Join-Path $work.FullName $name
-        if (Test-Path -LiteralPath $item) { Remove-Item -LiteralPath $item }
+        if (Test-Path -LiteralPath $item) { Remove-Item -LiteralPath $item -Force }
     }
     Remove-Item -LiteralPath $work.FullName
 }
+Write-Output 'PASS - Docker selects the port, the launcher restores the environment and test files are removed.'
