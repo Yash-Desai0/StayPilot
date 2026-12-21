@@ -7,7 +7,7 @@ services:
       POSTGRES_USER: staypilot
       POSTGRES_PASSWORD: ${STAYPILOT_DB_PASSWORD:?Set a local database password}
     ports:
-      - "127.0.0.1:55432:5432"
+      - "127.0.0.1:${STAYPILOT_DB_PORT:-55432}:5432"
     volumes:
       - pgdata:/var/lib/postgresql/data
     healthcheck:

@@ -6,7 +6,8 @@ import assert from 'node:assert/strict';
 
 const jars = readdirSync('backend/target').filter(file => file.endsWith('.jar'));
 assert.equal(jars.length, 1, 'Run a clean Maven build first');
-const child = spawn('java', ['-jar', 'backend/target/' + jars[0], '--server.port=0'],
+const profile = process.argv.includes('--demo') ? ['--spring.profiles.active=demo'] : [];
+const child = spawn('java', ['-jar', 'backend/target/' + jars[0], '--server.port=0', ...profile],
   { stdio: ['ignore', 'pipe', 'inherit'] });
 let log = '';
 child.stdout.on('data', chunk => { log += chunk; });
