@@ -24,7 +24,7 @@ All paths below follow /hotels/{hotelId}. Owner and receptionist have desk acces
 | GET /handovers/{id} | closed shift ID | 200 snapshot, items, raised and asOf |
 | POST /items/{id}/acknowledge | none | 200 actor, recordedAt |
 | POST /items/{id}/recounts | countedPaise, reason | 201 review and remaining variance. Owner only |
-| GET /events | Optional resourceId and exclusive event ID cursor | 200 up to 30 entries newest first. Owners see hotel events, reception sees desk events, housekeeping receives 403 |
+| GET /events | Optional resourceId and exclusive event ID cursor | 200 up to 30 entries newest first. X-Next-Cursor is present only when more matching entries exist. Owners see hotel events, reception sees desk events, housekeeping receives 403 |
 
 Room availability and task responses use the next confirmed arrival in Asia/Kolkata for dueAt. The UI warns from 60 minutes before arrival. The check-in restriction applies until the room is ready, even outside the warning window. Confirming readiness resolves only the selected cleaning cycle. No check-out is retried automatically.
 

@@ -1,6 +1,6 @@
 # Stories and test plan
 
-Planned checks only. Each row connects to [Stage 1](../01-understand/scope.md). Use Hotel A and B, both with room 204, one owner assigned to both, two desk users and a cleaner assigned to A.
+See the [SP-08 verification record](../evidence/SP-08.md) for actual coverage and limitations. Each row connects to [Stage 1](../01-understand/scope.md). Use Hotel A and B, both with room 204, one owner assigned to both, two desk users and a cleaner assigned to A.
 
 | ID | Story | Acceptance test | Primary tool |
 |---|---|---|---|

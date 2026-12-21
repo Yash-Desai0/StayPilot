@@ -34,3 +34,5 @@ Codex used Git, Java and Angular editing, a failing integration test, Flyway, lo
 Codex used workspace inspection, Git, patch editing, dependency installation, shell execution and test diagnosis. The linked record summarizes the response. Full transcript and UI metadata have not been imported. Exact model, reasoning effort and token count were unavailable for this entry.
 
 For each new issue add actual timestamps, goal, user prompt, response reference, tool choices, visible model settings and rationale, verification results, commit references and unresolved limitations. Retain failures as well as passing reruns.
+
+[SP-08 · Integrated review, failures, repairs and test results](SP-08.md)
