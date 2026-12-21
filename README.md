@@ -3,7 +3,13 @@
 
 When a guest pays after a shift closes, the next receptionist should see the original balance, the new payment and the remaining action. The cash drawer still needs its own reconciliation.
 
-**Release candidate · SP-09.** The synthetic demo covers reservations, payments, shift handover, checkout, cleaning and an activity log. It records cash and UPI payments without transferring money.
+**Windows release candidate 2.** The synthetic demo covers reservations, payments, shift handover, checkout, cleaning and an activity log. It records cash and UPI payments without transferring money.
+
+## Run the packaged demo
+
+With Java 21, PowerShell 7 and Docker Desktop running Linux containers, extract the complete `StayPilot-Windows-RC2.zip`. Open PowerShell in the extracted folder, run `.\Start-StayPilot.ps1` and open [the packaged application](http://127.0.0.1:18090). See [the release instructions](docs/release/README.txt) for account setup, the handover walkthrough and shutdown. The source checkout below uses different ports.
+
+To build a new candidate from verified source, run the full verification below and then `.\scripts\package.ps1` in that same checkout. The package script expects the compiled Angular license file and the integrated Maven JAR. It writes a new archive under the ignored `private-evidence/release` directory and refuses to overwrite an existing archive. Keep locally generated passwords and data out of releases.
 
 ## Get the complete source
 
@@ -67,4 +73,4 @@ The [integration workflow](.github/workflows/foundation.yml) runs on pushes, pul
 
 ![Desk and mobile workflows](docs/02-plan/screens.svg)
 
-The [release rehearsal](docs/evidence/SP-09.md) records local results and remaining publication checks.
+The [source rehearsal](docs/evidence/SP-09.md) and [release checks](docs/evidence/SP-10.md) cover the clean checkout, packaged demo and publication status.
