@@ -2,7 +2,7 @@
 
 Base /api/v1. JSON except form-encoded login. Use UUID identifiers, ISO dates, offset timestamps and integer paise. Session cookies and CSRF tokens apply to browser writes. Obtain the token with GET /csrf before writes and send X-CSRF-TOKEN. GET /me returns the user's name, assigned hotels with roles, and selected hotel ID or null. POST /session accepts form fields login and password and returns 200 or 401. DELETE /session returns 204.
 
-SP-03 adds POST /hotels/{id}/select for a session preference and GET /hotels/{id}/directory for room IDs, numbers and labels. The latter requires owner or receptionist permission at that hotel. Reservation and payment routes are implemented. Checkout, tasks and handover remain planned.
+SP-03 adds POST /hotels/{id}/select for a session preference and GET /hotels/{id}/directory for room IDs, numbers and labels. The latter requires owner or receptionist permission at that hotel. Reservation, payment and handover routes are implemented. Checkout, housekeeping task endpoints and the activity feed remain planned.
 
 All paths below follow /hotels/{hotelId}. Owner and receptionist have desk access. Housekeeping has task access only. Validate every ID within the selected hotel.
 
@@ -18,24 +18,28 @@ All paths below follow /hotels/{hotelId}. Owner and receptionist have desk acces
 | POST /stays/{id}/check-out | version | 200 checked out, taskId |
 | GET /tasks | open only | 200 taskId, roomNumber, state, dueAt, version. Owner and housekeeping |
 | POST /tasks/{id}/ready | version | 200 state, eventId. Owner and housekeeping |
-| GET /shifts/current | none | 200 shiftId, revision, openingPaise, expectedPaise, pending items |
+| GET /shifts/current | none | 200 drawer (shiftId, revision, openedAt, openingPaise, cashPaise, upiPaise, expectedPaise), pending and asOf |
 | POST /shifts/{id}/close | revision, countedPaise | 201 closedId, nextId, variancePaise |
-| GET /handovers | cursor | 200 recent closed shifts |
-| GET /handovers/{id} | closed shift ID | 200 snapshot, live comparison, new items, asOf |
+| GET /handovers | optional cursor equal to the last closeEvent | 200 up to 20 summaries in descending event order |
+| GET /handovers/{id} | closed shift ID | 200 snapshot, items, raised and asOf |
 | POST /items/{id}/acknowledge | none | 200 actor, recordedAt |
 | POST /items/{id}/recounts | countedPaise, reason | 201 review and remaining variance. Owner only |
 | GET /events | resourceId, cursor | 200 role-filtered events |
 
-### Example comparison item
+### Comparison item excerpt
+
+Items use STAY, CLEANING or CASH. The frozen amountPaise remains unchanged. A non-null resolutionEvent identifies the payment, readiness event or owner recount. Acknowledgement alone never resolves an item. A 409 on close requires another review of current figures.
 
 ```json
 {
-  "kind": "GUEST_DUE",
+  "kind": "STAY",
   "roomNumber": "204",
-  "atClosePaise": 120000,
+  "amountPaise": 120000,
   "currentPaise": 0,
-  "state": "RESOLVED",
-  "resolution": {"method": "UPI", "reference": "DEMO-104", "eventId": "827437c3-c044-49e4-a216-7ba68834aa83"}
+  "resolutionEvent": 42,
+  "receiptId": "827437c3-c044-49e4-a216-7ba68834aa83",
+  "method": "UPI",
+  "reference": "DEMO-104"
 }
 ```
 
