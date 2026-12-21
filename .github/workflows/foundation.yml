@@ -1,15 +1,20 @@
-name: Foundation
-on: [push, pull_request]
+name: StayPilot integration
+on: [push, pull_request, workflow_dispatch]
+concurrency:
+  group: staypilot-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 permissions:
   contents: read
 jobs:
   verify:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
         with:
-          submodules: true
+          submodules: recursive
+          persist-credentials: false
+          token: ${{ secrets.STAYPILOT_READ_TOKEN || github.token }}
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -20,6 +25,8 @@ jobs:
           node-version: '24'
           cache: npm
           cache-dependency-path: frontend/package-lock.json
+      - name: Check evidence and release links
+        run: node scripts/check-links.mjs
       - name: Test and bundle Angular
         working-directory: frontend
         run: |
@@ -28,16 +35,19 @@ jobs:
           npm run build
       - name: Start disposable PostgreSQL
         run: |
-          echo "STAYPILOT_DB_PASSWORD=$(openssl rand -hex 24)" >> "$GITHUB_ENV"
+          password=$(openssl rand -hex 24)
+          echo "::add-mask::$password"
+          echo "STAYPILOT_DB_PASSWORD=$password" >> "$GITHUB_ENV"
       - run: docker compose up -d --wait db
       - name: Verify backend and package application
         working-directory: backend
         run: ./mvnw -B -ntp clean verify
+      - run: node --test scripts/readiness.test.mjs
       - run: node scripts/smoke.mjs
-      - name: Check hotel access in Chromium
+      - name: Verify desktop and mobile journeys in Chromium
         working-directory: frontend
         run: |
           npx playwright install --with-deps chromium
-          npx playwright test
+          npx playwright test --timeout=75000 --reporter=list
       - if: always() && env.STAYPILOT_DB_PASSWORD != ''
-        run: docker compose down
+        run: docker compose down --volumes

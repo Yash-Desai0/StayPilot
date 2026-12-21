@@ -3,11 +3,15 @@
 
 When a guest pays after a shift closes, the next receptionist should see the original balance, the new payment and the remaining action. The cash drawer still needs its own reconciliation.
 
-**Stage 3 · SP-04 in review.** The demo supports staff access, room availability, booking, cancellation and check-in. Shift comparison and cleaning actions are future stories.
+**Release candidate · SP-09.** The synthetic demo covers reservations, payments, shift handover, checkout, cleaning and an activity log. It records cash and UPI payments without transferring money.
+
+## Get the complete source
+
+Clone the coordination repository with `git clone --recurse-submodules <workspace-url>`. Replace the placeholder with the actual repository URL. For an existing clone, run `git submodule update --init --recursive`. A workspace ZIP alone omits both applications. Private checkouts need access to all three repositories.
 
 ## Project layout
 
-Open [frontend](frontend/) and [backend](backend/) independently in IntelliJ. Each is a separate Git repository. This workspace owns the plan, evidence, database orchestration and integrated build. Its Git submodules pin a compatible pair of commits. See [the branch workflow](docs/02-plan/branches.md) before changing branches.
+Open [frontend](frontend/) in WebStorm and [backend](backend/) in IntelliJ. The workspace pins compatible commits and owns the integrated build. Angular 21 is served by one Spring Boot JAR. Docker Compose runs PostgreSQL 16 only. See [the branch workflow](docs/02-plan/branches.md) before changing branches.
 
 ## Run on Windows
 
@@ -27,30 +31,35 @@ Open [StayPilot](http://127.0.0.1:8080) after startup. Use lowercase usernames a
 |---|---|
 | owner | Ahmedabad Central and Surat Riverside. Compare room 204 in each hotel. |
 | ketan or mohan | Ahmedabad reception only |
-| nisha | Ahmedabad housekeeping only. Task assignment is planned for SP-07. |
+| nisha | Ahmedabad cleaning queue and room readiness confirmation |
 
 The launcher uses the demo profile and a dedicated staypilot_demo schema. Use only with the project's local database. Demo hashes are renewed from the file on each demo startup. Stop Java with Ctrl+C before rebuilding on Windows. From the project root run `docker compose stop db` to pause PostgreSQL. Keep the generated .env alongside the local volume. Never commit it.
 
 ## Repeat the checks
 
-From the root with Node 24 on PATH and a local .env created by the launcher, run each command after the previous one succeeds.
+Run the following in a separate checkout with Chrome installed. The verification mode reinstalls frontend dependencies, runs Angular and Java tests, starts the packaged demo on a temporary port, checks database readiness and runs the browser suite. Keep port 18083 free. Choose an unused database port and a unique Compose project for each concurrent checkout.
 
 ```powershell
-docker compose up -d --wait db
-$env:STAYPILOT_DB_PASSWORD = (Get-Content .env | Select-String '^STAYPILOT_DB_PASSWORD=').Line.Split('=',2)[1]
-Set-Location frontend
-npm.cmd ci
-npm.cmd test -- --watch=false
-npm.cmd run build
-Set-Location ../backend
-.\mvnw.cmd -B -ntp clean verify
-Set-Location ..
-node scripts/smoke.mjs
+$env:COMPOSE_PROJECT_NAME = 'staypilot-check'
+try {
+    .\scripts\run.ps1 -VerifyOnly -DbPort 55439
+    node scripts/check-links.mjs
+    if ($LASTEXITCODE) { throw 'Documentation links failed' }
+} finally {
+    docker compose stop db
+    Remove-Item Env:COMPOSE_PROJECT_NAME
+}
 ```
 
-Use a dedicated local database. The default is PostgreSQL 16 on loopback port 55432. Flyway applies migrations on startup. The smoke script launches the packaged server on a temporary port, checks the page, script and API, then stops it. Build Angular before Maven so the JAR includes the UI.
+The database volume persists after stopping. Playwright uses a new schema per run. Keep the checkout's ignored credentials for future starts. If startup fails, check Docker Desktop, available ports, the Java version and Node 24. After changing the lockfile, rerun verification to refresh dependencies.
 
-For browser checks use Chrome on Windows or install Playwright Chromium on Linux. After the build with the database variable still set, run `npx playwright test` from frontend. The test server uses port 18083 and the staypilot_e2e schema. Use only a local or disposable database.
+## Rehearse the handover
+
+Use the owner account to reserve a ready room for today and check in. Record a partial cash payment, then close the shift with ₹50 less than the expected drawer. Pay the remaining guest balance by UPI with a synthetic reference. Compare the original handover with the live amount. The cash shortage should remain. Check out, open the cleaning queue as Nisha in a separate browser session and mark the room ready. Refresh the owner's view to see the change and inspect the activity log.
+
+## Continuous integration
+
+The [integration workflow](.github/workflows/foundation.yml) runs on pushes, pull requests and manual dispatch. Publish component commits before pushing a workspace pin. Private sibling repositories require a read-only secret named `STAYPILOT_READ_TOKEN` with contents access to all three repositories. Fork pull requests cannot use this secret. Hosted checks require the workspace remote and accessible component pins.
 
 [Foundation](docs/03-build/SP-02.md) · [Access and learning guide](docs/03-build/SP-03.md) · [Codex evidence pack](docs/evidence/README.md)
 
@@ -58,4 +67,4 @@ For browser checks use Chrome on Windows or install Playwright Chromium on Linux
 
 ![Desk and mobile workflows](docs/02-plan/screens.svg)
 
-The competition release will use synthetic records, two hotels and a Docker Compose setup. No external integrations are required.
+The [release rehearsal](docs/evidence/SP-09.md) records local results and remaining publication checks.

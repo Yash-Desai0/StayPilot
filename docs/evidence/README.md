@@ -12,12 +12,12 @@ Working index for the one-file submission. This is an evolving record. Keep orig
 |---|---|---|
 | Understand | [Research and decisions](../01-understand/evidence.md) | Desk research. Staff validation pending |
 | Plan | [Architecture and scope](../02-plan/evidence.md) | Planning baseline c3728ba. Timed walkthrough pending |
-| Build | [SP-02](../03-build/SP-02.md) and [SP-03](../03-build/SP-03.md) | Foundation and staff access |
-| Test | [Acceptance plan](../02-plan/tests.md) | H02 verified locally for current endpoints. H01 and H03–H08 pending |
-| Review | Record findings, changes and retests by issue | Pending |
-| Document | [Developer instructions](../../README.md) | In progress |
-| Ship | Record clean installation and release URL | Pending |
-| Automate | [Foundation workflow](../../.github/workflows/foundation.yml) | Local rehearsal. Hosted run pending |
+| Build | [Foundation](../03-build/SP-02.md), [access](../03-build/SP-03.md), [payments](../../frontend/docs/SP-05-payments.md), [handover](../../frontend/docs/SP-06-handover.md), [turnover](../../frontend/docs/SP-07-room-turnover.md) | Integrated with reservations |
+| Test | [Acceptance plan](../02-plan/tests.md) and [SP-08](SP-08.md) | Local coverage of H01–H08 |
+| Review | [Defects and retests](SP-08.md) | Pagination and notification fixes |
+| Document | [Developer instructions](../../README.md) | Checkout, setup, roles and demo |
+| Ship | [Release rehearsal](SP-09.md) | Publication pending |
+| Automate | [Integration workflow](../../.github/workflows/foundation.yml) | Hosted run pending |
 
 ## Session register
 
