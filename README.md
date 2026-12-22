@@ -73,7 +73,7 @@ Use the owner account to reserve a ready room for today and check in. Record a p
 
 ## Continuous integration
 
-The [integration workflow](.github/workflows/foundation.yml) runs on pushes, pull requests and manual dispatch. View [GitHub Actions runs](https://github.com/Yash-Desai0/StayPilot/actions/workflows/foundation.yml) for the result of each revision. Publish component commits before pushing a workspace pin. Private sibling repositories require a read-only secret named `STAYPILOT_READ_TOKEN` with contents access to all three repositories. Fork pull requests cannot use this secret.
+The [integration workflow](.github/workflows/foundation.yml) accepts pushes, pull requests and manual dispatch. Publish component commits before pushing a workspace pin. Both components are public, so checkout uses the runner's read-only repository token. If no run appears for a revision, open [StayPilot integration](https://github.com/Yash-Desai0/StayPilot/actions/workflows/foundation.yml), select **Run workflow** and choose the branch to verify.
 
 [Foundation](docs/03-build/SP-02.md) · [Access and learning guide](docs/03-build/SP-03.md) · [Codex evidence pack](docs/evidence/README.md)
 
